@@ -7,6 +7,7 @@ const taskInput = document.getElementById("task-input");
 const taskList = document.getElementById("task-list");
 const emptyState = document.getElementById("empty-state");
 const progressText = document.getElementById("progress-text");
+const progressStatus = document.getElementById("progress-status");
 const progressFill = document.getElementById("progress-fill");
 const presetButtons = document.querySelectorAll(".preset-btn");
 const clearCompletedBtn = document.getElementById("clear-completed-btn");
@@ -28,6 +29,7 @@ function updateProgressBar() {
   const percentage = total === 0 ? 0 : Math.round((completedCount / total) * 100);
 
   progressText.textContent = `Completed: ${completedCount} / ${total} Tasks — ${percentage}%`;
+  progressStatus.textContent = `${percentage}% Done`;
   progressFill.style.width = `${percentage}%`;
 }
 
